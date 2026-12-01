@@ -28,7 +28,7 @@
 | 6 | [План работ](docs/work-plan.md) | Задачи З-01 – З-36, критический путь, итерации, загрузка |
 | 6 | [Журнал прогресса](docs/04-progress.md) | Контрольные точки, поручения, допущения, вопросы |
 | 6 | [Данные: спецификация CSV и контрольный набор](data/sample/README.md) | Формат, проверки V1 – V6, ожидаемые значения |
-| 6 | [Приёмочные проверки](tests/README.md) | T-01 – T-21 |
+| 6 | [Приёмочные проверки: таблица ID и ожидаемых результатов](tests/README.md#2-проверки-id-ожидаемый-результат-статус-и-протокол) | T-01 – T-21; «Пройдено» — только с [протоколом](tests/protocols/template.md) |
 | — | [Шаблоны](docs/templates/) | [Задача трекера](docs/templates/task.md), [ADR](docs/templates/adr.md) |
 
 ## Архитектура (C4)
@@ -36,7 +36,7 @@
 | Уровень | Схема |
 |---|---|
 | C1 Context | [c4_context.png](docs/images/c4_context.png) |
-| C2 Container | [c4_container.png](docs/images/c4_container.png) (v2), [c4_container_v1.png](docs/images/c4_container_v1.png) (v1) |
+| C2 Container | [c4_container.png](docs/images/c4_container.png) — актуальная версия v2 |
 | C3 Component | [c4_component.png](docs/images/c4_component.png) |
 
 ![C4 Container Diagram](docs/images/c4_container.png)
@@ -50,7 +50,7 @@
 | R3 Full-stack / UI Developer | Миронова Валерия Алексеевна |
 | R4 Data / Analytics Developer | Воробьёв Никита Сергеевич |
 
-Роли, зоны ответственности, RACI и правила работы — [TEAM.md](TEAM.md).
+Роли, зоны ответственности, RACI и правила работы — [TEAM.md](TEAM.md). **Таблица загрузки команды:** [TEAM.md, раздел 2](TEAM.md#2-загрузка-команды) или [04-progress.md, раздел 3.2](docs/04-progress.md#32-загрузка-команды).
 
 ## Структура репозитория
 
@@ -76,14 +76,15 @@ tests/           приёмочные проверки
 | Карточка, аналоги, Vision, контрольные точки и риски | [docs/01-charter.md](docs/01-charter.md) |
 | Требования, критерии, Use Case и трассируемость | [docs/02-requirements.md](docs/02-requirements.md) |
 | C4, ERD, данные, стек, подходы и архитектурные риски | [docs/03-architecture.md](docs/03-architecture.md) |
-| Журнал M1–M3, оценки, загрузка и протоколы | [docs/04-progress.md](docs/04-progress.md) |
+| Журнал M1–M3 и оценки | [docs/04-progress.md](docs/04-progress.md) |
+| **Таблица загрузки команды** | [TEAM.md, раздел 2](TEAM.md#2-загрузка-команды); [04-progress.md, раздел 3.2](docs/04-progress.md#32-загрузка-команды) |
 | Аналитическая записка по ГОСТ 34 / ISO 42010 | [docs/05-analytical-note.md](docs/05-analytical-note.md) |
 | Презентация защиты | [docs/defense/presentation.md](docs/defense/presentation.md) |
 | ADR-0001: выбор стека с весами и проверкой устойчивости | [docs/adr/0001-tech-stack.md](docs/adr/0001-tech-stack.md) |
 | ADR-0004: границы функциональных контейнеров | [docs/adr/ADR-0004-functional-container-boundaries.md](docs/adr/ADR-0004-functional-container-boundaries.md) |
 | ERD | [docs/images/erd.png](docs/images/erd.png), [исходник](docs/diagrams/erd.dot) |
 | Состав контрольного и негативного наборов | [data/sample/README.md](data/sample/README.md) |
-| Приёмочные проверки T-01–T-21 | [tests/README.md](tests/README.md) |
+| **Приёмочные проверки: ID и ожидаемые результаты** | [tests/README.md, раздел 2](tests/README.md#2-проверки-id-ожидаемый-результат-статус-и-протокол); [шаблон протокола](tests/protocols/template.md) |
 
 ## Воспроизведение контрольного расчёта
 
@@ -102,7 +103,7 @@ python3 data/sample/check_sample.py
 - M1 «Проектирование завершено» достигнута; проектный комплект и контрольные примеры доступны в репозитории.
 - M2 не подтверждена: отсутствуют выгрузка конфигурации 1С, полный набор ≥ 300 обращений и фактические результаты T-01–T-09.
 - M3 запланирована; отчёт, фильтры, визуализация, экспорт и роли пока не подтверждены приёмочным прогоном.
-- Все T-01–T-21 имеют статус «Запланировано»; никакая проверка не отмечена как пройденная без прогона.
+- Все T-01–T-21 имеют статус «Запланировано»; «Пройдено» допускается только после фактического прогона и заполненного [протокола](tests/protocols/template.md), ссылка на который добавляется в таблицу проверок.
 - Исправление ранее загруженного события ограничено ADR-0003: требуется новая ИБ или удаление пакета загрузки вне MVP.
 - Реальные Service Desk-интеграции, автоматическое переназначение, ML, мобильное приложение и промышленная эксплуатация не входят в MVP.
 - Задачи для трекера описаны в [work-plan.md](docs/work-plan.md) и [шаблоне](docs/templates/task.md); их нужно создать в GitVerse после переноса репозитория.
