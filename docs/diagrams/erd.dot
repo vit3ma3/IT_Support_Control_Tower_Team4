@@ -1,0 +1,18 @@
+digraph ERD {
+  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.55, ranksep=0.8, label="IT Support Control Tower — ERD", labelloc=t, fontsize=22, fontname="Helvetica"];
+  node [shape=plaintext, fontname="Helvetica"];
+  edge [color="#52667a", arrowsize=0.8, fontname="Helvetica", fontsize=10];
+
+  priorities [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#164e7e"><FONT COLOR="white"><B>priorities</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>priority</B> PK</TD></TR></TABLE>>];
+  queues [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#164e7e"><FONT COLOR="white"><B>queues</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>queue</B> PK</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR></TABLE>>];
+  assignees [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#164e7e"><FONT COLOR="white"><B>assignees</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>assignee</B> PK</TD></TR><TR><TD ALIGN="LEFT">name</TD></TR></TABLE>>];
+  tickets [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#1686b3"><FONT COLOR="white"><B>tickets</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>ticket_id</B> PK</TD></TR><TR><TD ALIGN="LEFT">created_at</TD></TR><TR><TD ALIGN="LEFT">priority FK</TD></TR><TR><TD ALIGN="LEFT">queue FK</TD></TR><TR><TD ALIGN="LEFT">assignee FK</TD></TR><TR><TD ALIGN="LEFT">closed_at NULL</TD></TR></TABLE>>];
+  events [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#1686b3"><FONT COLOR="white"><B>events</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>ticket_id</B> PK, FK</TD></TR><TR><TD ALIGN="LEFT"><B>event_type</B> PK</TD></TR><TR><TD ALIGN="LEFT"><B>ts</B> PK</TD></TR></TABLE>>];
+  sla_targets [label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="6"><TR><TD BGCOLOR="#1686b3"><FONT COLOR="white"><B>sla_targets</B></FONT></TD></TR><TR><TD ALIGN="LEFT"><B>priority</B> PK, FK</TD></TR><TR><TD ALIGN="LEFT">response_min</TD></TR><TR><TD ALIGN="LEFT">resolve_min</TD></TR></TABLE>>];
+
+  priorities -> tickets [label="1 : N"];
+  queues -> tickets [label="1 : N"];
+  assignees -> tickets [label="1 : N"];
+  tickets -> events [label="1 : N"];
+  priorities -> sla_targets [label="1 : 1"];
+}
